@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Khaleej Masqat — Mobile preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { color-scheme: dark; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: #0a0a0a;
+    color: #f5f5f7;
+    font-family: "Inter", -apple-system, system-ui, sans-serif;
+  }
+  body {
+    padding: 80px 32px 64px;
+    box-sizing: border-box;
+  }
+  .head {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .head h1 {
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+    font-weight: 600;
+  }
+  .head p {
+    margin: 0;
+    color: rgba(245,245,247,0.5);
+    font-size: 14px;
+  }
+  .stage {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 56px;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .phone-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .phone-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+  }
+  /* iPhone-style frame */
+  .phone {
+    width: 380px;
+    height: 760px;
+    background: #1d1d1f;
+    border-radius: 48px;
+    padding: 14px;
+    box-shadow:
+      0 0 0 2px rgba(255,255,255,0.06),
+      0 50px 100px rgba(0,0,0,0.5),
+      0 20px 40px rgba(0,0,0,0.3);
+    position: relative;
+  }
+  .phone-screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 36px;
+    overflow: hidden;
+    background: #fff;
+    position: relative;
+  }
+  .phone-screen iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #fff;
+  }
+  .toolbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+    background: rgba(20,20,22,0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 8px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .toolbar a, .toolbar button {
+    color: #f5f5f7;
+    font-size: 13px;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  .toolbar a:hover, .toolbar button:hover {
+    background: rgba(255,255,255,0.12);
+  }
+  .toolbar a.primary {
+    background: #0071E3;
+  }
+  .toolbar a.primary:hover { background: #0077ED; }
+  @media (max-width: 880px) {
+    .stage { gap: 32px; }
+    .phone { width: 320px; height: 640px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="reloadAll()">↻ Reload</button>
+  <a href="index.html" target="_blank" class="primary">Open full size →</a>
+</div>
+
+<div class="head">
+  <h1>Mobile preview</h1>
+  <p>Live website in iPhone-sized frames · scroll inside each phone</p>
+</div>
+
+<div class="stage">
+  <div class="phone-col">
+    <div class="phone-label">English</div>
+    <div class="phone">
+      <div class="phone-screen">
+        <iframe src="index.html#top" title="English preview"></iframe>
+      </div>
+    </div>
+  </div>
+  <div class="phone-col">
+    <div class="phone-label">العربية</div>
+    <div class="phone">
+      <div class="phone-screen">
+        <iframe src="index.html?lang=ar#top" title="Arabic preview"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function reloadAll() {
+    document.querySelectorAll('iframe').forEach(f => f.contentWindow.location.reload());
+  }
+</script>
+
+</body>
+</html>

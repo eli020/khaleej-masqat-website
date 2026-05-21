@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"C:\\\\Users\\\\ASUS\\\\Desktop\\\\KhaleejMasqat Website\\\\legacy\" && mv \"C:\\\\Users\\\\ASUS\\\\Desktop\\\\KhaleejMasqat Website\\\\app.jsx\" \"C:\\\\Users\\\\ASUS\\\\Desktop\\\\KhaleejMasqat Website\\\\i18n.jsx\" \"C:\\\\Users\\\\ASUS\\\\Desktop\\\\KhaleejMasqat Website\\\\visuals.jsx\" \"C:\\\\Users\\\\ASUS\\\\Desktop\\\\KhaleejMasqat Website\\\\sections.jsx\" \"C:\\\\Users\\\\ASUS\\\\Desktop\\\\KhaleejMasqat Website\\\\tweaks-panel.jsx\" \"C:\\\\Users\\\\ASUS\\\\Desktop\\\\KhaleejMasqat Website\\\\styles.css\" \"C:\\\\Users\\\\ASUS\\\\Desktop\\\\KhaleejMasqat Website\\\\mobile-preview.html\" \"C:\\\\Users\\\\ASUS\\\\Desktop\\\\KhaleejMasqat Website\\\\legacy\\\\\" && ls \"C:\\\\Users\\\\ASUS\\\\Desktop\\\\KhaleejMasqat Website\\\\legacy\")",
+      "PowerShell($root = \"C:\\\\Users\\\\ASUS\\\\Desktop\\\\KhaleejMasqat Website\"; New-Item -ItemType Directory -Force \"$root\\\\legacy\" | Out-Null; Move-Item \"$root\\\\app.jsx\",\"$root\\\\i18n.jsx\",\"$root\\\\visuals.jsx\",\"$root\\\\sections.jsx\",\"$root\\\\tweaks-panel.jsx\",\"$root\\\\styles.css\",\"$root\\\\mobile-preview.html\" \"$root\\\\legacy\\\\\"; Get-ChildItem \"$root\\\\legacy\" | Select-Object Name)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(git --version)"
+    ]
+  }
+}
